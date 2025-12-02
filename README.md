@@ -1,3 +1,44 @@
+# homestrategy
+
+`homestrategy` là một chương trình Java mô phỏng chiến lược mua nhà:  
+tính xem mỗi tháng phải tiết kiệm/chi trả bao nhiêu tiền (`X`) để sau một số tháng nhất định vừa đủ mua nhà (hoặc trả xong nợ vay).
+
+---
+
+## 1. Ý tưởng bài toán
+
+- Bạn muốn mua một căn nhà có **giá ban đầu** `priceP0`.
+- Giá nhà và lãi suất gửi tiết kiệm **thay đổi theo giai đoạn**, được mô tả bởi:
+  - `fi[8]`  – tỷ lệ tăng giá nhà theo tháng (8 mức, mỗi mức áp dụng cho tối đa 60 tháng).
+  - `ri[8]`  – lãi suất tiết kiệm theo tháng (8 mức, mỗi mức áp dụng cho tối đa 60 tháng).
+- Bạn gửi vào ngân hàng một số tiền cố định `X` mỗi tháng.
+- Khi số tiền tiết kiệm đạt **30% giá nhà tại thời điểm đó**, bạn vay ngân hàng phần còn lại với lãi suất `loan_rate` và tiếp tục trả góp `X` mỗi tháng.
+- Chương trình tìm giá trị `X` nhỏ nhất sao cho sau tối đa `month` tháng, bạn **trả hết nợ** (hoặc dư tiền).
+
+---
+
+## 2. Cách chương trình hoạt động
+
+### 2.1. Hàm `deposit_predict(...)`
+
+```java
+public static double deposit_predict(int month, double X, long priceP0,
+                                     double loan_rate, double[] fi, double[] ri)
+6. Ghi chú & hướng phát triển
+
+Có thể tách logic nhị phân khỏi main để dễ viết unit test.
+
+Có thể thay mảng fi, ri bằng cấu trúc dữ liệu linh hoạt hơn (theo khoảng thời gian).
+
+Có thể thêm:
+
+Kiểm tra điều kiện input
+
+In ra lịch sử nợ từng tháng
+
+So sánh nhiều chiến lược khác nhau (tiền gửi ban đầu, tăng dần X,…).
+/***********************************************************************************************************************************************************/
+
 import java.util.*;
 
 class homestrategy {
